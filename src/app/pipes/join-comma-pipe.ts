@@ -4,7 +4,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'joinComma',
 })
 export class JoinCommaPipe implements PipeTransform {
-  transform(value: unknown, ...args: unknown[]): unknown {
-    return null;
+  transform(value: any[] | null | undefined): string | null | undefined {
+    return value?.join(', ');
   }
 }

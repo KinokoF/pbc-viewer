@@ -4,7 +4,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'orUnset',
 })
 export class OrUnsetPipe implements PipeTransform {
-  transform(value: unknown, ...args: unknown[]): unknown {
-    return null;
+  transform<T>(value: T | null | undefined): T | string {
+    return value ?? '<unset>';
   }
 }

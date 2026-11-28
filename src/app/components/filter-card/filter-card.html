@@ -1,1 +1,48 @@
-<p>filter-card works!</p>
+<mat-card class="mb-20">
+  <mat-card-header class="pb-16">
+    <mat-card-title>Filters</mat-card-title>
+    <mat-card-subtitle>Search filters that determined the components shown here</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content class="grid-two-cols">
+    <b>Sort by:</b>
+    {{filter()['sort.by'] | orUnset}}
+    <b>Sort direction:</b>
+    {{filter()['sort.direction'] | uppercase | orUnset}}
+    <b>Limit:</b>
+    {{filter().limit | orUnset}}
+    <b>Year min:</b>
+    {{filter()['year.min'] | orUnset}}
+    <b>Year max:</b>
+    {{filter()['year.max'] | orUnset}}
+    @if (pbcFile().type === 'cpu') {
+      <b>Category:</b>
+      {{cpuFilter().category | orUnset}}
+      <b>Sockets:</b>
+      {{cpuFilter().sockets | joinComma | orUnset}}
+      <b>CPU Mark min:</b>
+      {{cpuFilter()['cpumark.min'] | orUnset}}
+      <b>CPU Mark max:</b>
+      {{cpuFilter()['cpumark.max'] | orUnset}}
+    } @else if (pbcFile().type === 'gpu') {
+      <b>Category:</b>
+      {{gpuFilter().category | orUnset}}
+      <b>VRAM min (MB):</b>
+      {{gpuFilter()['vram.min'] | orUnset}}
+      <b>VRAM max (MB):</b>
+      {{gpuFilter()['vram.max'] | orUnset}}
+      <b>G3D Mark min:</b>
+      {{gpuFilter()['g3d.min'] | orUnset}}
+      <b>G3D Mark max:</b>
+      {{gpuFilter()['g3d.max'] | orUnset}}
+    } @else if (pbcFile().type === 'ssd' || pbcFile().type === 'hdd') {
+      <b>Size min (GB):</b>
+      {{driveFilter()['size.min'] | orUnset}}
+      <b>Size max (GB):</b>
+      {{driveFilter()['size.max'] | orUnset}}
+      <b>Disk Mark min:</b>
+      {{driveFilter()['diskmark.min'] | orUnset}}
+      <b>Disk Mark max:</b>
+      {{driveFilter()['diskmark.max'] | orUnset}}
+    }
+  </mat-card-content>
+</mat-card>

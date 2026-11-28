@@ -1,9 +1,54 @@
-import { Component } from '@angular/core';
+import { Component, computed, output, signal } from '@angular/core';
+import { form, FormField, FormRoot, requiredError, validate } from '@angular/forms/signals';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { FileFormField } from '../../directives/file-form-field';
+
+export interface OpenModel {
+  url: string;
+  file: File | null;
+}
+
+const URLS = [
+  'https://serverchan.org/pbc/out/cpus-it.json',
+  'https://serverchan.org/pbc/out/gpus-it.json',
+  'https://serverchan.org/pbc/out/ssds-it.json',
+  'https://serverchan.org/pbc/out/hdds-it.json',
+];
+
+const EMPTY: OpenModel = { url: '', file: null };
 
 @Component({
-  imports: [],
+  imports: [
+    FormRoot,
+    FormField,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatAutocompleteModule,
+    MatButtonModule,
+    FileFormField,
+  ],
   selector: 'app-open-card',
   styleUrl: './open-card.scss',
   templateUrl: './open-card.html',
 })
-export class OpenCard {}
+export class OpenCard {
+  readonly submitted = output<OpenModel>();
+
+  private readonly model = signal(EMPTY);
+
+  protected readonly options = computed(() => URLS.filter((u) => u.includes(this.model().url)));
+  protected readonly form = form(
+    this.model,
+    (p) => validate(p, (ctx) => (ctx.value().url || ctx.value().file ? null : requiredError())),
+    { submission: { action: async () => this.submitted.emit(this.model()) } },
+  );
+
+  reset(): void {
+    this.form().reset(EMPTY);
+  }
+}

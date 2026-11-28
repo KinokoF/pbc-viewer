@@ -1,1 +1,23 @@
-<p>open-card works!</p>
+<mat-card class="mb-20">
+  <mat-card-header class="pb-16">
+    <mat-card-title>Open</mat-card-title>
+    <mat-card-subtitle>Enter, select, or upload a JSON file produced by PC Build Companion</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formRoot]="form">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>URL</mat-label>
+        <input type="url" placeholder="https://example.com/cpus.json" matInput [formField]="form.url"
+          [matAutocomplete]="auto" (input)="form.file().value.set(null)">
+        <mat-autocomplete #auto autoActiveFirstOption (optionSelected)="form.file().value.set(null)">
+          @for (option of options(); track option) {
+          <mat-option [value]="option">{{option}}</mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+      or
+      <input type="file" accept=".json,application/json" [formField]="form.file" (change)="form.url().value.set('')">
+      <button matButton="filled" [disabled]="form().invalid()">Open</button>
+    </form>
+  </mat-card-content>
+</mat-card>
