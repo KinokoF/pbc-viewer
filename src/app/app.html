@@ -1,17 +1,18 @@
 <h1>PC Build Companion Viewer</h1>
 <h2>Opens files produced by <a href="https://github.com/KinokoF/pc-build-companion" target="_blank">PC Build Companion</a> and displays their content</h2>
 <app-open-card (submitted)="load($event)" />
-@switch (resource.status()) {
-  @case ('loading') {
-    <mat-spinner class="m-0-auto" />
-  }
-  @case ('error') {
-    <mat-error class="text-center">{{resource.error()?.message}}</mat-error>
-  }
-  @case ('resolved') {
-    <app-info-card [pbcFile]="resource.value()!" />
-    <app-filter-card [pbcFile]="resource.value()!" />
-    <app-table-card [pbcFile]="resource.value()!" (filteredProducts)="filteredProducts.set($event)" />
-    <app-plot-card [type]="resource.value()!.type" [region]="resource.value()!.region" [products]="filteredProducts()" />
-  }
+@if (resource.isLoading()) {
+  <mat-spinner class="m-0-auto" />
+} @else if (resource.error(); as error) {
+  <mat-error class="mb-20 text-center">{{error.message}}</mat-error>
+} @else if (resource.hasValue()) {
+  <app-info-card [pbcFile]="resource.value()" />
+  <app-filter-card [pbcFile]="resource.value()" />
+  <app-table-card [type]="resource.value().type" [products]="products()"
+    (filteredProducts)="filteredProducts.set($event)" />
+  <app-plot-card [type]="resource.value().type" [region]="resource.value().region" [products]="filteredProducts()" />
 }
+<div class="text-center">
+  Created by <a href="https://github.com/KinokoF" target="_blank">KinokoF</a> &ndash;
+  <a href="https://github.com/KinokoF/pbc-viewer" target="_blank">GitHub</a>
+</div>

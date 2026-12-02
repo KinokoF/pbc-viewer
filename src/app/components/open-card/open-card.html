@@ -7,7 +7,7 @@
     <form [formRoot]="form">
       <mat-form-field subscriptSizing="dynamic">
         <mat-label>URL</mat-label>
-        <input type="url" placeholder="https://example.com/cpus.json" matInput [formField]="form.url"
+        <input type="url" placeholder="https://example.com/CPUs.json" matInput [formField]="form.url"
           [matAutocomplete]="auto" (input)="form.file().value.set(null)">
         <mat-autocomplete #auto autoActiveFirstOption (optionSelected)="form.file().value.set(null)">
           @for (option of options(); track option) {

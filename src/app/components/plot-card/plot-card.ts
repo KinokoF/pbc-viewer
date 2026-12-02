@@ -1,9 +1,9 @@
 import { Component, computed, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
-import { ChartData, ChartOptions } from 'chart.js';
-import { formatHex } from 'culori';
-import { BaseChartDirective } from 'ng2-charts';
-import { ObjType, Product, Region } from '../../models/pbc-file';
+import { MatTabsModule } from '@angular/material/tabs';
+import { ObjType, Region } from '../../models/pbc-file';
+import { RichProduct } from '../../models/rich-product';
+import { ScatterPlot } from '../scatter-plot/scatter-plot';
 
 const REGION_DATA = {
   de: { locale: 'de-DE', currency: 'EUR' },
@@ -12,13 +12,6 @@ const REGION_DATA = {
   it: { locale: 'it-IT', currency: 'EUR' },
   es: { locale: 'es-ES', currency: 'EUR' },
   uk: { locale: 'en-GB', currency: 'GBP' },
-};
-
-const TYPE_TO_X_AXIS = {
-  cpu: { key: 'normCpumark', title: 'CPU Mark' },
-  gpu: { key: 'normG3d', title: 'G3D Mark' },
-  ssd: { key: 'normDiskmark', title: 'Disk Mark' },
-  hdd: { key: 'normSize', title: 'Size (GB)' },
 };
 
 function getCurrencySymbol(region: Region): string {
@@ -31,7 +24,7 @@ function getCurrencySymbol(region: Region): string {
 }
 
 @Component({
-  imports: [MatCardModule, BaseChartDirective],
+  imports: [MatCardModule, MatTabsModule, ScatterPlot],
   selector: 'app-plot-card',
   styleUrl: './plot-card.scss',
   templateUrl: './plot-card.html',
@@ -39,38 +32,7 @@ function getCurrencySymbol(region: Region): string {
 export class PlotCard {
   readonly type = input.required<ObjType>();
   readonly region = input.required<Region>();
-  readonly products = input.required<Product[]>();
+  readonly products = input.required<RichProduct[]>();
 
-  protected readonly data = computed<ChartData<'scatter', Product[]>>(() => ({
-    datasets: [
-      {
-        data: this.products(),
-        parsing: { xAxisKey: TYPE_TO_X_AXIS[this.type()].key, yAxisKey: 'idealoPrice' },
-        backgroundColor: (ctx) =>
-          formatHex({ mode: 'oklch', l: 0.65, c: 0.16, h: ctx.dataIndex * 137.5 }),
-      },
-    ],
-  }));
-  protected readonly options = computed<ChartOptions<'scatter'>>(() => ({
-    scales: {
-      x: {
-        beginAtZero: true,
-        grace: '10%',
-        title: { display: true, text: TYPE_TO_X_AXIS[this.type()].title },
-      },
-      y: {
-        beginAtZero: true,
-        grace: '10%',
-        title: { display: true, text: `Price (${getCurrencySymbol(this.region())})` },
-      },
-    },
-    plugins: {
-      legend: {
-        display: false,
-      },
-      tooltip: {
-        callbacks: { label: (t) => [(t.raw as Product).idealoName, t.formattedValue] },
-      },
-    },
-  }));
+  protected readonly priceLabel = computed(() => `Price (${getCurrencySymbol(this.region())})`);
 }

@@ -19,6 +19,7 @@
     "@angular/material": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@internationalized/number": "^3.6.9",
     "@types/culori": "^4.0.1",
     "ag-grid-angular": "^36.3.0",
     "chart.js": "^4.3.0",

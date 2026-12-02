@@ -13,10 +13,10 @@ export interface OpenModel {
 }
 
 const URLS = [
-  'https://serverchan.org/pbc/out/cpus-it.json',
-  'https://serverchan.org/pbc/out/gpus-it.json',
-  'https://serverchan.org/pbc/out/ssds-it.json',
-  'https://serverchan.org/pbc/out/hdds-it.json',
+  'https://pbc.serverchan.org/out/CPUs_IT.json',
+  'https://pbc.serverchan.org/out/GPUs_IT.json',
+  'https://pbc.serverchan.org/out/SSDs_IT.json',
+  'https://pbc.serverchan.org/out/HDDs_IT.json',
 ];
 
 const EMPTY: OpenModel = { url: '', file: null };

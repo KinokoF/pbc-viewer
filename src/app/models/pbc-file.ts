@@ -35,18 +35,79 @@ export interface DriveFilter extends BaseFilter {
   'diskmark.max'?: number;
 }
 
-export interface Product {
+interface BaseProduct {
+  // Mine
   idealoName: string;
-  asd: string;
-  qwe: string;
+  idealoUrl: string;
+  idealoPrice: number;
+
+  // PassMark
+  name: any;
+  price: any;
+  value: any;
+  date: any;
+  rank: any;
+  samples: any;
 }
 
-export interface PbcFile {
+export interface CpuProduct extends BaseProduct {
+  cpuCount: any;
+  cores: any;
+  logicals: any;
+  secondaryCores: any;
+  secondaryLogicals: any;
+  cpumark: any;
+  thread: any;
+  threadValue: any;
+  tdp: any;
+  powerPerf: any;
+  socket: any;
+  cat: any;
+  speed: any;
+  turbo: any;
+}
+
+export interface GpuProduct extends BaseProduct {
+  g3d: any;
+  g2d: any;
+  tdp: any;
+  powerPerf: any;
+  memSize: any;
+  cat: any;
+  bus: any;
+  coreClk: any;
+  memClk: any;
+}
+
+export interface DriveProduct extends BaseProduct {
+  size: any;
+  diskmark: any;
+  type: any;
+}
+
+interface BaseFile {
   version: number;
-  type: ObjType;
   region: Region;
-  filter: CpuFilter | GpuFilter | DriveFilter;
   priceIncludingShipping: boolean;
   createdAt: string;
-  products: Product[];
 }
+
+interface CpuFile extends BaseFile {
+  type: 'cpu';
+  filter: CpuFilter;
+  products: CpuProduct[];
+}
+
+interface GpuFile extends BaseFile {
+  type: 'gpu';
+  filter: GpuFilter;
+  products: GpuProduct[];
+}
+
+interface DriveFile extends BaseFile {
+  type: 'ssd' | 'hdd';
+  filter: DriveFilter;
+  products: DriveProduct[];
+}
+
+export type PbcFile = CpuFile | GpuFile | DriveFile;
