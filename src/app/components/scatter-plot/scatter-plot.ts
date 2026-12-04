@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { windowSize } from '@signality/core';
 import { ChartData, ChartOptions } from 'chart.js';
 import { formatHex } from 'culori';
 import { BaseChartDirective } from 'ng2-charts';
@@ -18,6 +19,9 @@ export class ScatterPlot {
   readonly yAxisKey = input.required<string>();
   readonly yAxisTitle = input.required<string>();
 
+  private readonly size = windowSize();
+  private readonly aspectRatio = computed(() => this.size.width() / this.size.height());
+
   protected readonly data = computed<ChartData<'scatter', RichProduct[]>>(() => ({
     datasets: [
       {
@@ -30,6 +34,7 @@ export class ScatterPlot {
   }));
   protected readonly options = computed<ChartOptions<'scatter'>>(() => ({
     locale: LOCALE,
+    aspectRatio: this.aspectRatio(),
     scales: {
       x: {
         beginAtZero: true,

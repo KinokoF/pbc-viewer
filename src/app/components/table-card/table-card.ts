@@ -1,6 +1,7 @@
 import { formatNumber } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
+import { windowSize } from '@signality/core';
 import { AgGridAngular } from 'ag-grid-angular';
 import {
   AllCommunityModule,
@@ -180,6 +181,8 @@ export class TableCard {
   readonly region = input.required<Region>();
   readonly products = input.required<RichProduct[]>();
   readonly filteredProducts = output<RichProduct[]>();
+
+  protected readonly size = windowSize();
 
   protected readonly options = computed<GridOptions<RichProduct>>(() => ({
     rowData: this.products(),
