@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { ChartData, ChartOptions } from 'chart.js';
 import { formatHex } from 'culori';
 import { BaseChartDirective } from 'ng2-charts';
+import { LOCALE } from '../../app.config';
 import { RichProduct } from '../../models/rich-product';
 
 @Component({
@@ -28,6 +29,7 @@ export class ScatterPlot {
     ],
   }));
   protected readonly options = computed<ChartOptions<'scatter'>>(() => ({
+    locale: LOCALE,
     scales: {
       x: {
         beginAtZero: true,

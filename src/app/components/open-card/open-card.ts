@@ -13,10 +13,10 @@ export interface OpenModel {
 }
 
 const URLS = [
-  'https://pbc.serverchan.org/out/CPUs_IT.json',
-  'https://pbc.serverchan.org/out/GPUs_IT.json',
-  'https://pbc.serverchan.org/out/SSDs_IT.json',
-  'https://pbc.serverchan.org/out/HDDs_IT.json',
+  { value: 'https://pbc.serverchan.org/out/CPUs_IT.json', name: 'CPUs (IT)' },
+  { value: 'https://pbc.serverchan.org/out/GPUs_IT.json', name: 'GPUs (IT)' },
+  { value: 'https://pbc.serverchan.org/out/SSDs_IT.json', name: 'SSDs (IT)' },
+  { value: 'https://pbc.serverchan.org/out/HDDs_IT.json', name: 'HDDs (IT)' },
 ];
 
 const EMPTY: OpenModel = { url: '', file: null };
@@ -41,7 +41,9 @@ export class OpenCard {
 
   private readonly model = signal(EMPTY);
 
-  protected readonly options = computed(() => URLS.filter((u) => u.includes(this.model().url)));
+  protected readonly options = computed(() =>
+    URLS.filter((u) => u.value.includes(this.model().url) || u.name.includes(this.model().url)),
+  );
   protected readonly form = form(
     this.model,
     (p) => validate(p, (ctx) => (ctx.value().url || ctx.value().file ? null : requiredError())),

@@ -1,4 +1,4 @@
-import { UpperCasePipe } from '@angular/common';
+import { DecimalPipe, UpperCasePipe } from '@angular/common';
 import { Component, computed, input, Signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { CpuFilter, DriveFilter, GpuFilter, PbcFile } from '../../models/pbc-file';
@@ -6,7 +6,7 @@ import { JoinCommaPipe } from '../../pipes/join-comma-pipe';
 import { OrUnsetPipe } from '../../pipes/or-unset-pipe';
 
 @Component({
-  imports: [UpperCasePipe, MatCardModule, OrUnsetPipe, JoinCommaPipe],
+  imports: [UpperCasePipe, DecimalPipe, MatCardModule, OrUnsetPipe, JoinCommaPipe],
   selector: 'app-filter-card',
   styleUrl: './filter-card.scss',
   templateUrl: './filter-card.html',

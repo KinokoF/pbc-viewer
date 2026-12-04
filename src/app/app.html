@@ -8,7 +8,7 @@
 } @else if (resource.hasValue()) {
   <app-info-card [pbcFile]="resource.value()" />
   <app-filter-card [pbcFile]="resource.value()" />
-  <app-table-card [type]="resource.value().type" [products]="products()"
+  <app-table-card [type]="resource.value().type" [region]="resource.value().region" [products]="products()"
     (filteredProducts)="filteredProducts.set($event)" />
   <app-plot-card [type]="resource.value().type" [region]="resource.value().region" [products]="filteredProducts()" />
 }

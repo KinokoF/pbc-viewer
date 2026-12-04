@@ -9,7 +9,7 @@
     <b>Sort direction:</b>
     {{filter()['sort.direction'] | uppercase | orUnset}}
     <b>Limit:</b>
-    {{filter().limit | orUnset}}
+    {{filter().limit | number | orUnset}}
     <b>Year min:</b>
     {{filter()['year.min'] | orUnset}}
     <b>Year max:</b>
@@ -20,29 +20,29 @@
       <b>Sockets:</b>
       {{cpuFilter().sockets | joinComma | orUnset}}
       <b>CPU Mark min:</b>
-      {{cpuFilter()['cpumark.min'] | orUnset}}
+      {{cpuFilter()['cpumark.min'] | number | orUnset}}
       <b>CPU Mark max:</b>
-      {{cpuFilter()['cpumark.max'] | orUnset}}
+      {{cpuFilter()['cpumark.max'] | number | orUnset}}
     } @else if (pbcFile().type === 'gpu') {
       <b>Category:</b>
       {{gpuFilter().category | orUnset}}
       <b>VRAM min (MB):</b>
-      {{gpuFilter()['vram.min'] | orUnset}}
+      {{gpuFilter()['vram.min'] | number | orUnset}}
       <b>VRAM max (MB):</b>
-      {{gpuFilter()['vram.max'] | orUnset}}
+      {{gpuFilter()['vram.max'] | number | orUnset}}
       <b>G3D Mark min:</b>
-      {{gpuFilter()['g3d.min'] | orUnset}}
+      {{gpuFilter()['g3d.min'] | number | orUnset}}
       <b>G3D Mark max:</b>
-      {{gpuFilter()['g3d.max'] | orUnset}}
+      {{gpuFilter()['g3d.max'] | number | orUnset}}
     } @else if (pbcFile().type === 'ssd' || pbcFile().type === 'hdd') {
       <b>Size min (GB):</b>
-      {{driveFilter()['size.min'] | orUnset}}
+      {{driveFilter()['size.min'] | number | orUnset}}
       <b>Size max (GB):</b>
-      {{driveFilter()['size.max'] | orUnset}}
+      {{driveFilter()['size.max'] | number | orUnset}}
       <b>Disk Mark min:</b>
-      {{driveFilter()['diskmark.min'] | orUnset}}
+      {{driveFilter()['diskmark.min'] | number | orUnset}}
       <b>Disk Mark max:</b>
-      {{driveFilter()['diskmark.max'] | orUnset}}
+      {{driveFilter()['diskmark.max'] | number | orUnset}}
     }
   </mat-card-content>
 </mat-card>

@@ -3,25 +3,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
 import { ObjType, Region } from '../../models/pbc-file';
 import { RichProduct } from '../../models/rich-product';
+import { getCurrencySymbol } from '../../utils/utils';
 import { ScatterPlot } from '../scatter-plot/scatter-plot';
-
-const REGION_DATA = {
-  de: { locale: 'de-DE', currency: 'EUR' },
-  fr: { locale: 'fr-FR', currency: 'EUR' },
-  at: { locale: 'de-AT', currency: 'EUR' },
-  it: { locale: 'it-IT', currency: 'EUR' },
-  es: { locale: 'es-ES', currency: 'EUR' },
-  uk: { locale: 'en-GB', currency: 'GBP' },
-};
-
-function getCurrencySymbol(region: Region): string {
-  return new Intl.NumberFormat(REGION_DATA[region].locale, {
-    style: 'currency',
-    currency: REGION_DATA[region].currency,
-  })
-    .formatToParts(0)
-    .find((p) => p.type === 'currency')!.value;
-}
 
 @Component({
   imports: [MatCardModule, MatTabsModule, ScatterPlot],

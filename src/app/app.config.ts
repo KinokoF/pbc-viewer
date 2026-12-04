@@ -16,16 +16,15 @@ registerLocaleData(localeEn);
 
 const SUPPORTED_LOCALES = ['de', 'fr', 'it', 'es', 'en'];
 
+export const LOCALE = SUPPORTED_LOCALES.some((l) => navigator.language.startsWith(l))
+  ? navigator.language
+  : 'en-US';
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter([], withComponentInputBinding()),
     provideCharts(withDefaultRegisterables()),
-    {
-      provide: LOCALE_ID,
-      useValue: SUPPORTED_LOCALES.some((l) => navigator.language.startsWith(l))
-        ? navigator.language
-        : 'en-US',
-    },
+    { provide: LOCALE_ID, useValue: LOCALE },
   ],
 };
