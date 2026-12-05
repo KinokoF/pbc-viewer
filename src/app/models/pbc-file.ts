@@ -35,54 +35,59 @@ export interface DriveFilter extends BaseFilter {
   'diskmark.max'?: number;
 }
 
-interface BaseProduct {
+export interface BaseProduct {
   // Mine
+  objType: ObjType;
   idealoName: string;
   idealoUrl: string;
   idealoPrice: number;
 
   // PassMark
-  name: any;
-  price: any;
-  value: any;
-  date: any;
-  rank: any;
-  samples: any;
+  id: string;
+  name: string;
+  samples: string;
+  rank: number;
+  price: string;
+  value: string;
+  date: string;
+  href: string;
+  output: boolean;
 }
 
 export interface CpuProduct extends BaseProduct {
-  cpuCount: any;
-  cores: any;
-  logicals: any;
-  secondaryCores: any;
-  secondaryLogicals: any;
-  cpumark: any;
-  thread: any;
-  threadValue: any;
-  tdp: any;
-  powerPerf: any;
-  socket: any;
-  cat: any;
-  speed: any;
-  turbo: any;
+  cpumark: string;
+  thread: string;
+  threadValue: string;
+  tdp: string;
+  powerPerf: string;
+  socket: string;
+  cat: string;
+  speed: string;
+  turbo: string;
+  cpuCount: number;
+  cores: string;
+  logicals: string;
+  secondaryCores: string;
+  secondaryLogicals: string;
+  family?: string;
 }
 
 export interface GpuProduct extends BaseProduct {
-  g3d: any;
-  g2d: any;
-  tdp: any;
-  powerPerf: any;
-  memSize: any;
-  cat: any;
-  bus: any;
-  coreClk: any;
-  memClk: any;
+  g3d: string;
+  g2d: string;
+  tdp: string;
+  powerPerf: string;
+  cat: string;
+  bus: string;
+  memSize: string;
+  coreClk: string;
+  memClk: string;
 }
 
 export interface DriveProduct extends BaseProduct {
-  size: any;
-  diskmark: any;
-  type: any;
+  size: string;
+  diskmark: string;
+  type: 'SSD' | 'HDD';
 }
 
 interface BaseFile {

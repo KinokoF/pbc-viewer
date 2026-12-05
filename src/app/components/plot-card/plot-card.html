@@ -2,33 +2,33 @@
   <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center">
     @if (type() === 'cpu') {
       <mat-tab label="CPU Value">
-        <app-scatter-plot [products]="products()" xAxisKey="numCpumark" yAxisKey="idealoPrice" xAxisTitle="CPU Mark"
+        <app-scatter-plot [products]="products()" xAxisKey="cpumark" yAxisKey="idealoPrice" xAxisTitle="CPU Mark"
           [yAxisTitle]="priceLabel()" />
       </mat-tab>
       <mat-tab label="Thread Value">
-        <app-scatter-plot [products]="products()" xAxisKey="numThread" yAxisKey="idealoPrice" xAxisTitle="Thread Mark"
+        <app-scatter-plot [products]="products()" xAxisKey="thread" yAxisKey="idealoPrice" xAxisTitle="Thread Mark"
           [yAxisTitle]="priceLabel()" />
       </mat-tab>
       <mat-tab label="Power Performance">
-        <app-scatter-plot [products]="products()" xAxisKey="numCpumark" yAxisKey="numTdp" xAxisTitle="CPU Mark"
+        <app-scatter-plot [products]="products()" xAxisKey="cpumark" yAxisKey="tdp" xAxisTitle="CPU Mark"
           yAxisTitle="TDP (W)" />
       </mat-tab>
     } @else if (type() === 'gpu') {
       <mat-tab label="Videocard Value">
-        <app-scatter-plot [products]="products()" xAxisKey="numG3d" yAxisKey="idealoPrice" xAxisTitle="G3D Mark"
+        <app-scatter-plot [products]="products()" xAxisKey="g3d" yAxisKey="idealoPrice" xAxisTitle="G3D Mark"
           [yAxisTitle]="priceLabel()" />
       </mat-tab>
       <mat-tab label="Power Performance">
-        <app-scatter-plot [products]="products()" xAxisKey="numG3d" yAxisKey="numTdp" xAxisTitle="G3D Mark"
+        <app-scatter-plot [products]="products()" xAxisKey="g3d" yAxisKey="tdp" xAxisTitle="G3D Mark"
           yAxisTitle="TDP (W)" />
       </mat-tab>
     } @else if (type() === 'ssd' || type() === 'hdd') {
       <mat-tab label="Drive Value">
-        <app-scatter-plot [products]="products()" xAxisKey="numDiskmark" yAxisKey="idealoPrice" xAxisTitle="Disk Mark"
+        <app-scatter-plot [products]="products()" xAxisKey="diskmark" yAxisKey="idealoPrice" xAxisTitle="Disk Mark"
           [yAxisTitle]="priceLabel()" />
       </mat-tab>
       <mat-tab label="Size Value">
-        <app-scatter-plot [products]="products()" xAxisKey="numSize" yAxisKey="idealoPrice" xAxisTitle="Size (GB)"
+        <app-scatter-plot [products]="products()" xAxisKey="size" yAxisKey="idealoPrice" xAxisTitle="Size (GB)"
           [yAxisTitle]="priceLabel()" />
       </mat-tab>
     }

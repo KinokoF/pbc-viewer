@@ -1,33 +1,69 @@
-import { CpuProduct, DriveProduct, GpuProduct } from './pbc-file';
+import { ObjType } from './pbc-file';
 
-interface RichCpuProduct extends CpuProduct {
-  // Normalized
-  numCpumark: any;
-  numThread: any;
-  numTdp: any;
+export interface RichBaseProduct {
+  // Mine
+  objType: ObjType;
+  idealoName: string;
+  idealoUrl: string;
+  idealoPrice: number;
 
-  // Calculated
-  idealoValue: any;
-  idealoThreadValue: any;
+  // PassMark
+  id: number;
+  name: string;
+  samples: number;
+  rank: number;
+  price: number | null;
+  value: number | null;
+  date: string;
+  href: string;
+  output: boolean;
 }
 
-interface RichGpuProduct extends GpuProduct {
-  // Normalized
-  numG3d: any;
-  numTdp: any;
+export interface RichCpuProduct extends RichBaseProduct {
+  cpumark: number;
+  thread: number | null;
+  threadValue: number | null;
+  tdp: number | null;
+  powerPerf: number | null;
+  socket: string[];
+  cat: string[];
+  speed: number;
+  turbo: number | null;
+  cpuCount: number;
+  cores: number;
+  logicals: number;
+  secondaryCores: number;
+  secondaryLogicals: number;
+  family?: number;
 
   // Calculated
-  idealoValue: any;
+  idealoValue: number;
+  idealoThreadValue: number | null;
 }
 
-interface RichDriveProduct extends DriveProduct {
-  // Normalized
-  numDiskmark: any;
-  numSize: any;
+export interface RichGpuProduct extends RichBaseProduct {
+  g3d: number;
+  g2d: number;
+  tdp: number | null;
+  powerPerf: number | null;
+  cat: string[];
+  bus: string | null;
+  memSize: number | null;
+  coreClk: number | null;
+  memClk: number | null;
 
   // Calculated
-  idealoValue: any;
-  idealoSizeValue: any;
+  idealoValue: number;
+}
+
+export interface RichDriveProduct extends RichBaseProduct {
+  size: number;
+  diskmark: number;
+  type: 'SSD' | 'HDD';
+
+  // Calculated
+  idealoValue: number;
+  idealoSizeValue: number;
 }
 
 export type RichProduct = RichCpuProduct | RichGpuProduct | RichDriveProduct;
