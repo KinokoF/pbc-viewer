@@ -1,8 +1,7 @@
-<h1>PC Build Companion Viewer</h1>
-<h2>Opens files produced by <a href="https://github.com/KinokoF/pc-build-companion" target="_blank">PC Build Companion</a> and displays their content</h2>
+<app-header />
 <app-open-card (submitted)="load($event)" />
 @if (resource.isLoading()) {
-  <mat-spinner class="m-0-auto" />
+  <mat-spinner class="m-0-auto mb-20" />
 } @else if (resource.error(); as error) {
   <mat-error class="mb-20 text-center">{{error.message}}</mat-error>
 } @else if (resource.hasValue()) {

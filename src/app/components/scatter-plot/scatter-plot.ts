@@ -1,10 +1,11 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { windowSize } from '@signality/core';
 import { ChartData, ChartOptions } from 'chart.js';
 import { formatHex } from 'culori';
 import { BaseChartDirective } from 'ng2-charts';
 import { LOCALE } from '../../app.config';
 import { RichProduct } from '../../models/rich-product';
+import { Theme } from '../../services/theme';
 
 @Component({
   imports: [BaseChartDirective],
@@ -19,6 +20,7 @@ export class ScatterPlot {
   readonly yAxisKey = input.required<string>();
   readonly yAxisTitle = input.required<string>();
 
+  private readonly theme = inject(Theme);
   private readonly size = windowSize();
   private readonly aspectRatio = computed(() => this.size.width() / this.size.height());
 
@@ -40,11 +42,13 @@ export class ScatterPlot {
         beginAtZero: true,
         grace: '10%',
         title: { display: true, text: this.xAxisTitle() },
+        grid: { color: this.theme.chartJsColor() },
       },
       y: {
         beginAtZero: true,
         grace: '10%',
         title: { display: true, text: this.yAxisTitle() },
+        grid: { color: this.theme.chartJsColor() },
       },
     },
     plugins: {

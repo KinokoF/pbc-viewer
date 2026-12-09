@@ -4,6 +4,7 @@ import { MatError } from '@angular/material/form-field';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { NumberParser } from '@internationalized/number';
 import { FilterCard } from './components/filter-card/filter-card';
+import { Header } from './components/header/header';
 import { InfoCard } from './components/info-card/info-card';
 import { OpenCard, OpenModel } from './components/open-card/open-card';
 import { PlotCard } from './components/plot-card/plot-card';
@@ -137,6 +138,7 @@ function enrichProducts(pcbFile: PbcFile): RichProduct[] {
   imports: [
     MatProgressSpinnerModule,
     MatError,
+    Header,
     OpenCard,
     InfoCard,
     FilterCard,
