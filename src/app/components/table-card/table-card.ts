@@ -5,6 +5,7 @@ import { windowSize } from '@signality/core';
 import { AgGridAngular } from 'ag-grid-angular';
 import {
   AllCommunityModule,
+  CellStyleFunc,
   ColDef,
   ColGroupDef,
   GridOptions,
@@ -12,12 +13,17 @@ import {
   themeMaterial,
   ValueFormatterFunc,
 } from 'ag-grid-community';
+import { formatHex, interpolate } from 'culori';
 import { LOCALE } from '../../app.config';
 import { ObjType, Region } from '../../models/pbc-file';
 import { RichProduct } from '../../models/rich-product';
 import { getCurrencySymbol } from '../../utils/utils';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
+
+const DEFAULT_COL_DEF: ColDef<RichProduct> = { filter: true, floatingFilter: true };
+
+const redYellowGreen = interpolate(['#f00', '#ff0', '#0f0']);
 
 function getLinkRendererFn(url?: (params: any) => string): (params: any) => string {
   return (params) =>
@@ -43,7 +49,23 @@ function getArrayFormatterFn(): ValueFormatterFunc<RichProduct, string[], any> {
   return (params) => params.value?.join(', ') ?? '';
 }
 
-const DEFAULT_COL_DEF: ColDef<RichProduct> = { filter: true, floatingFilter: true };
+function getValueCellStyleFn(): CellStyleFunc<RichProduct, number> {
+  return (params) => {
+    if (params.value) {
+      const values = params.api
+        .getGridOption('rowData')!
+        .map((p: any) => p[params.colDef.field!])
+        .filter((v) => v !== null);
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      const perc = (params.value - min) / (max - min);
+
+      return { backgroundColor: formatHex(redYellowGreen(perc)), color: 'black' };
+    }
+
+    return;
+  };
+}
 
 function getColumnDefs(
   type: ObjType,
@@ -67,11 +89,17 @@ function getColumnDefs(
     case 'cpu':
       return [
         ...COMMON_COLUMN_DEFS,
-        { headerName: 'CPU Value', field: 'idealoValue', valueFormatter: getValueFormatterFn() },
+        {
+          headerName: 'CPU Value',
+          field: 'idealoValue',
+          valueFormatter: getValueFormatterFn(),
+          cellStyle: getValueCellStyleFn(),
+        },
         {
           headerName: 'Thread Value',
           field: 'idealoThreadValue',
           valueFormatter: getValueFormatterFn(),
+          cellStyle: getValueCellStyleFn(),
         },
         {
           headerName: 'PassMark',
@@ -102,6 +130,7 @@ function getColumnDefs(
               headerName: 'Power Perf.',
               field: 'powerPerf',
               valueFormatter: getValueFormatterFn(),
+              cellStyle: getValueCellStyleFn(),
             },
             { headerName: 'Test Date', field: 'date' },
             { headerName: 'Socket', field: 'socket', valueFormatter: getArrayFormatterFn() },
@@ -128,6 +157,7 @@ function getColumnDefs(
           headerName: 'Videocard Value',
           field: 'idealoValue',
           valueFormatter: getValueFormatterFn(),
+          cellStyle: getValueCellStyleFn(),
         },
         {
           headerName: 'PassMark',
@@ -152,6 +182,7 @@ function getColumnDefs(
               headerName: 'Power Perf.',
               field: 'powerPerf',
               valueFormatter: getValueFormatterFn(),
+              cellStyle: getValueCellStyleFn(),
             },
             { headerName: 'VRAM (MB)', field: 'memSize', valueFormatter: getNumberFormatterFn() },
             { headerName: 'Test Date', field: 'date' },
@@ -176,11 +207,17 @@ function getColumnDefs(
     case 'hdd':
       return [
         ...COMMON_COLUMN_DEFS,
-        { headerName: 'Drive Value', field: 'idealoValue', valueFormatter: getValueFormatterFn() },
+        {
+          headerName: 'Drive Value',
+          field: 'idealoValue',
+          valueFormatter: getValueFormatterFn(),
+          cellStyle: getValueCellStyleFn(),
+        },
         {
           headerName: 'Size Value',
           field: 'idealoSizeValue',
           valueFormatter: getValueFormatterFn(),
+          cellStyle: getValueCellStyleFn(),
         },
         {
           headerName: 'PassMark',
