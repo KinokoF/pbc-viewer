@@ -58,6 +58,19 @@ export class ScatterPlot {
       tooltip: {
         callbacks: { label: (t) => [(t.raw as RichProduct).idealoName, t.formattedValue] },
       },
+      zoom: {
+        pan: {
+          enabled: true,
+        },
+        zoom: {
+          wheel: {
+            enabled: true,
+          },
+          pinch: {
+            enabled: true,
+          },
+        },
+      },
     },
   }));
 }

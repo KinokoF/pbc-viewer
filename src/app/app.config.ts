@@ -6,6 +6,7 @@ import localeFr from '@angular/common/locales/fr';
 import localeIt from '@angular/common/locales/it';
 import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
+import zoomPlugin from 'chartjs-plugin-zoom';
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 
 registerLocaleData(localeDe);
@@ -24,7 +25,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter([], withComponentInputBinding()),
-    provideCharts(withDefaultRegisterables()),
+    provideCharts(withDefaultRegisterables(zoomPlugin)),
     { provide: LOCALE_ID, useValue: LOCALE },
   ],
 };
