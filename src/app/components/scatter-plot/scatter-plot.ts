@@ -1,5 +1,7 @@
-import { Component, computed, inject, input } from '@angular/core';
-import { windowSize } from '@signality/core';
+import { Component, computed, ElementRef, inject, input, viewChild } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { fullscreen, windowSize } from '@signality/core';
 import { ChartData, ChartOptions } from 'chart.js';
 import { formatHex } from 'culori';
 import { BaseChartDirective } from 'ng2-charts';
@@ -8,7 +10,7 @@ import { RichProduct } from '../../models/rich-product';
 import { Theme } from '../../services/theme';
 
 @Component({
-  imports: [BaseChartDirective],
+  imports: [MatButtonModule, MatIconModule, BaseChartDirective],
   selector: 'app-scatter-plot',
   styleUrl: './scatter-plot.scss',
   templateUrl: './scatter-plot.html',
@@ -23,7 +25,9 @@ export class ScatterPlot {
   private readonly theme = inject(Theme);
   private readonly size = windowSize();
   private readonly aspectRatio = computed(() => this.size.width() / this.size.height());
+  private readonly container = viewChild.required<ElementRef>('container');
 
+  protected readonly fs = fullscreen({ target: this.container });
   protected readonly data = computed<ChartData<'scatter', RichProduct[]>>(() => ({
     datasets: [
       {

@@ -1,1 +1,6 @@
-<canvas baseChart [data]="data()" [options]="options()" type="scatter"></canvas>
+<div #container>
+  <canvas baseChart [data]="data()" [options]="options()" type="scatter"></canvas>
+  <button matMiniFab (click)="fs.toggle()">
+    <mat-icon>{{fs.isActive() ? 'close_fullscreen' : 'open_in_full'}}</mat-icon>
+  </button>
+</div>
