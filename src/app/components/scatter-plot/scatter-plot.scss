@@ -1,6 +1,10 @@
 div {
   position: relative;
 
+  &.fullscreen {
+    background-color: var(--mat-sys-surface-container-low);
+  }
+
   button {
     position: absolute;
     top: 20px;
