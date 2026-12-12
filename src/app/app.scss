@@ -2,3 +2,12 @@
   display: block;
   padding: 20px;
 }
+
+.responsive-row {
+  display: grid;
+  gap: 20px;
+
+  @media (min-width: 800px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}

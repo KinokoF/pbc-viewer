@@ -5,8 +5,10 @@
 } @else if (resource.error(); as error) {
   <mat-error class="mb-20 text-center">{{error.message}}</mat-error>
 } @else if (resource.hasValue()) {
-  <app-info-card [pbcFile]="resource.value()" />
-  <app-filter-card [pbcFile]="resource.value()" />
+  <div class="responsive-row mb-20">
+    <app-info-card [pbcFile]="resource.value()" />
+    <app-filter-card [pbcFile]="resource.value()" />
+  </div>
   <app-table-card [type]="resource.value().type" [region]="resource.value().region" [products]="products()"
     (filteredProducts)="filteredProducts.set($event)" />
   <app-plot-card [type]="resource.value().type" [region]="resource.value().region" [products]="filteredProducts()" />
